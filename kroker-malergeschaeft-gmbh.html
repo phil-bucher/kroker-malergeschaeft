@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kroker Malergeschäft GmbH – Luzern</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --white: #FFFFFF;
+      --off: #F7F7F5;
+      --black: #0D0D0D;
+      --blue: #1B4FD8;
+      --blue-light: #EEF2FD;
+      --grey: #888884;
+      --border: #E8E8E5;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 5rem;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--black);
+    }
+
+    .nav-logo span {
+      color: var(--blue);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--grey);
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--black); }
+
+    .nav-cta {
+      background: var(--blue);
+      color: var(--white) !important;
+      padding: 0.6rem 1.4rem;
+      border-radius: 100px;
+      transition: opacity 0.2s !important;
+    }
+
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      padding: 8rem 5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-number {
+      position: absolute;
+      right: -2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Syne', sans-serif;
+      font-size: 28vw;
+      font-weight: 800;
+      color: var(--blue-light);
+      line-height: 1;
+      pointer-events: none;
+      z-index: 0;
+      letter-spacing: -0.05em;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--blue-light);
+      color: var(--blue);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-tag::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--blue);
+    }
+
+    .hero-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title .line-blue { color: var(--blue); }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--grey);
+      line-height: 1.7;
+      max-width: 500px;
+      margin-bottom: 3rem;
+      font-weight: 300;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: var(--white);
+      padding: 1rem 2.2rem;
+      border-radius: 100px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: opacity 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+
+    .btn-blue:hover { opacity: 0.85; transform: translateY(-2px); }
+
+    .btn-text {
+      color: var(--black);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: gap 0.2s;
+    }
+
+    .btn-text:hover { gap: 0.8rem; }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 5rem;
+      padding-top: 3rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--black);
+    }
+
+    .stat-num span { color: var(--blue); }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--grey);
+      margin-top: 0.2rem;
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-wrapper {
+      background: var(--black);
+      padding: 1.2rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: inline-block;
+      animation: marquee 20s linear infinite;
+    }
+
+    .marquee-track span {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 2rem;
+    }
+
+    .marquee-track span.dot {
+      color: var(--blue);
+      margin: 0 0.5rem;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ── LEISTUNGEN ── */
+    .leistungen {
+      padding: 8rem 5rem;
+      background: var(--off);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 4rem;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .section-link {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 2.5rem;
+      border: 1px solid var(--border);
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+      cursor: default;
+    }
+
+    .card:hover {
+      border-color: var(--blue);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(27,79,216,0.1);
+    }
+
+    .card-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: 0.1em;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      letter-spacing: -0.02em;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--grey);
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    /* ── ÜBER UNS ── */
+    .about {
+      padding: 8rem 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8rem;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-box-main {
+      background: var(--blue);
+      border-radius: 20px;
+      padding: 4rem;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-box-main::before {
+      content: 'K';
+      position: absolute;
+      right: -1rem;
+      bottom: -2rem;
+      font-family: 'Syne', sans-serif;
+      font-size: 12rem;
+      font-weight: 800;
+      opacity: 0.1;
+      line-height: 1;
+    }
+
+    .about-box-quote {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-box-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-box-role {
+      font-size: 0.8rem;
+      opacity: 0.7;
+      margin-top: 0.2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-box-float {
+      position: absolute;
+      bottom: -1.5rem;
+      right: 2rem;
+      background: var(--white);
+      border-radius: 12px;
+      padding: 1.2rem 1.8rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .float-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    .float-label {
+      font-size: 0.75rem;
+      color: var(--grey);
+      line-height: 1.3;
+    }
+
+    .about-content { padding-bottom: 2rem; }
+
+    .about-text {
+      color: var(--grey);
+      line-height: 1.8;
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+      font-size: 1rem;
+    }
+
+    .about-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-top: 2rem;
+    }
+
+    .about-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .about-list li::before {
+      content: '✓';
+      width: 24px; height: 24px;
+      background: var(--blue-light);
+      color: var(--blue);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* ── KONTAKT ── */
+    .kontakt {
+      background: var(--off);
+      padding: 8rem 5rem;
+    }
+
+    .kontakt-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+    }
+
+    .kontakt-info .section-title {
+      margin-bottom: 1.5rem;
+    }
+
+    .kontakt-desc {
+      color: var(--grey);
+      line-height: 1.7;
+      font-weight: 300;
+      margin-bottom: 2.5rem;
+    }
+
+    .kontakt-items {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .kontakt-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.2rem;
+      background: var(--white);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .kontakt-item-icon {
+      width: 36px; height: 36px;
+      background: var(--blue-light);
+      color: var(--blue);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .form {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 3rem;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .form-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--grey);
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      padding: 0.85rem 1rem;
+      border: 1.5px solid var(--border);
+      background: var(--off);
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      color: var(--black);
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--blue);
+      background: var(--white);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    .form-submit {
+      background: var(--blue);
+      color: var(--white);
+      border: none;
+      padding: 1rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      border-radius: 100px;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .form-submit:hover { opacity: 0.85; transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black);
+      color: rgba(255,255,255,0.4);
+      padding: 2.5rem 5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+    }
+
+    .footer-logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+
+    .footer-logo span { color: var(--blue); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { padding: 7rem 1.5rem 3rem; }
+      .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+      .leistungen { padding: 5rem 1.5rem; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .about { grid-template-columns: 1fr; padding: 5rem 1.5rem; gap: 4rem; }
+      .about-box-float { position: relative; bottom: auto; right: auto; margin-top: 1rem; }
+      .kontakt { padding: 5rem 1.5rem; }
+      .kontakt-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { padding: 2rem 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Kroker<span>.</span></div>
+    <ul class="nav-links">
+      <li><a href="#leistungen">Leistungen</a></li>
+      <li><a href="#ueber-uns">Über uns</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+      <li><a href="#kontakt" class="nav-cta">Offerte anfragen</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-number">K</div>
+    <div class="hero-content">
+      <div class="hero-tag">Malergeschäft in Luzern seit 2011</div>
+      <h1 class="hero-title">
+        Wir geben<br/>
+        Ihren Räumen<br/>
+        <span class="line-blue">neue Farbe.</span>
+      </h1>
+      <p class="hero-sub">
+        Kroker Malergeschäft GmbH steht für präzise Handwerksarbeit, 
+        faire Preise und persönlichen Service – direkt in Luzern und Umgebung.
+      </p>
+      <div class="hero-actions">
+        <a href="#kontakt" class="btn-blue">Kostenlose Offerte →</a>
+        <a href="#leistungen" class="btn-text">Leistungen ansehen →</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">10<span>+</span></div>
+          <div class="stat-label">Jahre Erfahrung</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">4.4<span>★</span></div>
+          <div class="stat-label">Google Bewertung</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">100<span>%</span></div>
+          <div class="stat-label">Lokal & Persönlich</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrapper">
+    <div class="marquee-track">
+      <span>Innenmalerei</span><span class="dot">✦</span>
+      <span>Fassadengestaltung</span><span class="dot">✦</span>
+      <span>Tapezierarbeiten</span><span class="dot">✦</span>
+      <span>Farbberatung</span><span class="dot">✦</span>
+      <span>Renovation</span><span class="dot">✦</span>
+      <span>Beschriftungen</span><span class="dot">✦</span>
+      <span>Luzern & Umgebung</span><span class="dot">✦</span>
+      <span>Innenmalerei</span><span class="dot">✦</span>
+      <span>Fassadengestaltung</span><span class="dot">✦</span>
+      <span>Tapezierarbeiten</span><span class="dot">✦</span>
+      <span>Farbberatung</span><span class="dot">✦</span>
+      <span>Renovation</span><span class="dot">✦</span>
+      <span>Beschriftungen</span><span class="dot">✦</span>
+      <span>Luzern & Umgebung</span><span class="dot">✦</span>
+    </div>
+  </div>
+
+  <!-- LEISTUNGEN -->
+  <section class="leistungen" id="leistungen">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Was wir anbieten</div>
+        <h2 class="section-title">Unsere Leistungen</h2>
+      </div>
+      <a href="#kontakt" class="section-link">Alle Leistungen anfragen →</a>
+    </div>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-num">01</div>
+        <div class="card-title">Innenmalerei</div>
+        <p class="card-desc">Wände, Decken und Türen – wir streichen und lackieren Ihre Innenräume sauber, präzise und mit hochwertigem Material.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">02</div>
+        <div class="card-title">Fassadengestaltung</div>
+        <p class="card-desc">Schutz und Stil für Ihr Gebäude. Langlebige Fassadenfarben, sauber verarbeitet – für einen bleibenden ersten Eindruck.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">03</div>
+        <div class="card-title">Tapezierarbeiten</div>
+        <p class="card-desc">Von klassischen Tapeten bis zu modernen Designs – wir verlegen blasenfrei, sauber und mit Liebe zum Detail.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">04</div>
+        <div class="card-title">Farbberatung</div>
+        <p class="card-desc">Sie wissen nicht welche Farbe passt? Wir beraten Sie persönlich und finden gemeinsam die ideale Lösung für Ihre Räume.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">05</div>
+        <div class="card-title">Renovation</div>
+        <p class="card-desc">Alte Wände, abgeblätterte Farbe, renovationsbedürftige Räume? Wir bringen alles wieder zum Strahlen.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">06</div>
+        <div class="card-title">Beschriftungen</div>
+        <p class="card-desc">Schaufenster, Firmenschilder und mehr – professionelle Beschriftungen für Ihr Unternehmen in Luzern.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÜBER UNS -->
+  <section class="about" id="ueber-uns">
+    <div class="about-visual">
+      <div class="about-box-main">
+        <div class="about-box-quote">
+          "Qualität ist kein Zufall – sie entsteht durch Sorgfalt bei jedem einzelnen Pinselstrich."
+        </div>
+        <div class="about-box-name">Guido Kroker</div>
+        <div class="about-box-role">Inhaber & Geschäftsführer</div>
+      </div>
+      <div class="about-box-float">
+        <div class="float-num">4.4</div>
+        <div class="float-label">Sterne auf<br/>Google</div>
+      </div>
+    </div>
+    <div class="about-content">
+      <div class="section-label">Wer wir sind</div>
+      <h2 class="section-title" style="margin-bottom:1.5rem">Handwerk mit<br/>Leidenschaft</h2>
+      <p class="about-text">
+        Kroker Malergeschäft GmbH wurde von Guido Kroker gegründet und ist seit über 10 Jahren 
+        ein verlässlicher Partner für private und gewerbliche Kunden in Luzern und der Zentralschweiz.
+      </p>
+      <p class="about-text">
+        Bei uns bekommen Sie keine anonymen Grossbetrieb-Erfahrungen – sondern persönliche 
+        Betreuung, ehrliche Beratung und Arbeit, die wir mit unserem Namen vertreten.
+      </p>
+      <ul class="about-list">
+        <li>Über 10 Jahre Erfahrung im Malerhandwerk</li>
+        <li>Persönliche Beratung vor Ort in Luzern</li>
+        <li>Transparente Offerten – keine versteckten Kosten</li>
+        <li>Saubere Arbeit, pünktliche Ausführung</li>
+        <li>Top-bewertet auf Google (4.4 ★)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section class="kontakt" id="kontakt">
+    <div class="kontakt-inner">
+      <div class="kontakt-info">
+        <div class="section-label">Kontakt & Offerte</div>
+        <h2 class="section-title" style="margin-bottom:1.2rem">Jetzt Kontakt<br/>aufnehmen</h2>
+        <p class="kontakt-desc">Kostenlose Offerte, Fragen oder einfach mal unverbindlich beraten lassen – wir freuen uns auf Ihre Nachricht.</p>
+        <div class="kontakt-items">
+          <div class="kontakt-item">
+            <div class="kontakt-item-icon">📍</div>
+            <span>Dufourstrasse 16, 6003 Luzern</span>
+          </div>
+          <div class="kontakt-item">
+            <div class="kontakt-item-icon">📞</div>
+            <span>041 240 16 89</span>
+          </div>
+          <div class="kontakt-item">
+            <div class="kontakt-item-icon">📱</div>
+            <span>079 358 70 30</span>
+          </div>
+          <div class="kontakt-item">
+            <div class="kontakt-item-icon">✉️</div>
+            <span>kroker&#64;bluewin.ch</span>
+          </div>
+        </div>
+      </div>
+      <div class="form">
+        <div class="form-title">Offerte anfragen</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Vorname</label>
+            <input type="text" placeholder="Max" />
+          </div>
+          <div class="form-group">
+            <label>Nachname</label>
+            <input type="text" placeholder="Mustermann" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>E-Mail</label>
+          <input type="email" placeholder="max@mustermann.ch" />
+        </div>
+        <div class="form-group">
+          <label>Telefon</label>
+          <input type="tel" placeholder="041 123 45 67" />
+        </div>
+        <div class="form-group">
+          <label>Leistung</label>
+          <select>
+            <option value="">Bitte wählen...</option>
+            <option>Innenmalerei</option>
+            <option>Fassadengestaltung</option>
+            <option>Tapezierarbeiten</option>
+            <option>Farbberatung</option>
+            <option>Renovation</option>
+            <option>Beschriftungen</option>
+            <option>Anderes</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Nachricht</label>
+          <textarea placeholder="Beschreiben Sie kurz Ihr Projekt..."></textarea>
+        </div>
+        <button class="form-submit" onclick="alert('Vielen Dank! Wir melden uns so bald wie möglich.')">Offerte anfragen →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Kroker<span>.</span></div>
+    <div>© 2025 Kroker Malergeschäft GmbH · Dufourstrasse 16 · 6003 Luzern</div>
+    <div>041 240 16 89</div>
+  </footer>
+
+</body>
+</html>
